@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://xtnr0ud66bjk"]
+
+[ext_resource type="Shader" uid="uid://bgbnb1pj676l2" path="res://fisheye.gdshader" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://bxpgybie60l8h" path="res://camera.gd" id="2_fj7yv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oifo1"]
+shader = ExtResource("1_f3sb7")
+shader_parameter/effect_amount = 1.0930001706675
+
+[sub_resource type="BoxMesh" id="BoxMesh_oifo1"]
+material = SubResource("ShaderMaterial_oifo1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f3sb7"]
+shader = ExtResource("1_f3sb7")
+shader_parameter/effect_amount = 1.8790002080025001
+
+[node name="Node3D" type="Node3D" unique_id=1827134080]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=697052924]
+transform = Transform3D(1, 0, 0, 0, -0.1018056, 0.9948043, 0, -0.9948043, -0.1018056, 0, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1061705351]
+transform = Transform3D(2.8000002, 0, 0, 0, 0.39999998, 0, 0, 0, 6.2999997, 0, 0, 0)
+mesh = SubResource("BoxMesh_oifo1")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1920268166]
+transform = Transform3D(1, 0, 0, 0, -0.1018056, 0.9948043, 0, -0.9948043, -0.1018056, 0, 4.7478447, 0)
+script = ExtResource("2_fj7yv")
+
+[node name="Control" type="Control" parent="." unique_id=1981434438]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1833425465]
+material = SubResource("ShaderMaterial_f3sb7")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
