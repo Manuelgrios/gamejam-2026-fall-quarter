@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://camera_filter.gdshader" id="1_filter"]
+
+[resource]
+shader = ExtResource("1_filter")
+shader_parameter/grayscale = 1.0
