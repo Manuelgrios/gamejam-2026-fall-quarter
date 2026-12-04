@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://camera_filter.gdshader" id="1_filter"]
+
+[resource]
+resource_name = "Cool"
+shader = ExtResource("1_filter")
+shader_parameter/tint = Color(0.72, 0.91, 1, 1)

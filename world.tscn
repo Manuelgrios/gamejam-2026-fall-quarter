@@ -1,47 +1,201 @@
 [gd_scene format=3 uid="uid://xtnr0ud66bjk"]
 
-[ext_resource type="Shader" uid="uid://bgbnb1pj676l2" path="res://fisheye.gdshader" id="1_f3sb7"]
-[ext_resource type="Script" uid="uid://bxpgybie60l8h" path="res://camera.gd" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://b7ujc7bttvh05" path="res://assets/menu/boxing_ring.glb" id="1_ring"]
+[ext_resource type="PackedScene" uid="uid://d03fdq21io70h" path="res://assets/menu/walnut.glb" id="2_walnut"]
+[ext_resource type="Script" uid="uid://bsfwvwwiomtkh" path="res://menu_post_process.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://crf83p052pt8h" path="res://walnut_movement.gd" id="4_movement"]
+[ext_resource type="Script" uid="uid://bu1160jtomuap" path="res://menu_controls.gd" id="5_controls"]
+[ext_resource type="Script" uid="uid://c8xcjn1fwbe4l" path="res://camera_bop.gd" id="6_bop"]
+[ext_resource type="AudioStream" uid="uid://g1050b8v7226" path="res://assets/menu/soundtrack.mp3" id="7_music"]
+[ext_resource type="Texture2D" uid="uid://bcb8f1vu6wfae" path="res://assets/menu/scanlines.png" id="8_texture"]
+[ext_resource type="Script" uid="uid://0ng4y40at0oe" path="res://face_editor.gd" id="9_face"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_oifo1"]
-shader = ExtResource("1_f3sb7")
-shader_parameter/effect_amount = 1.0930001706675
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 1
+background_color = Color(0.048, 0.066, 0.11, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.87, 1, 1)
+ambient_light_energy = 0.42
 
-[sub_resource type="BoxMesh" id="BoxMesh_oifo1"]
-material = SubResource("ShaderMaterial_oifo1")
+[sub_resource type="StandardMaterial3D" id="HatMaterial"]
+albedo_color = Color(0.618, 0.3558, 0.2401, 1)
+roughness = 0.83
+disable_receive_shadows = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_f3sb7"]
-shader = ExtResource("1_f3sb7")
-shader_parameter/effect_amount = 1.8790002080025001
+[sub_resource type="Gradient" id="BrushFalloff"]
+offsets = PackedFloat32Array(0.62, 0.92)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
 
-[node name="Node3D" type="Node3D" unique_id=1827134080]
+[sub_resource type="GradientTexture2D" id="BlackBrush"]
+gradient = SubResource("BrushFalloff")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=697052924]
-transform = Transform3D(1, 0, 0, 0, -0.1018056, 0.9948043, 0, -0.9948043, -0.1018056, 0, 2, 0)
+[sub_resource type="BlitMaterial" id="ReplacePixels"]
+blend_mode = 4
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1061705351]
-transform = Transform3D(2.8000002, 0, 0, 0, 0.39999998, 0, 0, 0, 6.2999997, 0, 0, 0)
-mesh = SubResource("BoxMesh_oifo1")
+[node name="MainMenu" type="Node3D" unique_id=249021832]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1920268166]
-transform = Transform3D(1, 0, 0, 0, -0.1018056, 0.9948043, 0, -0.9948043, -0.1018056, 0, 4.7478447, 0)
-script = ExtResource("2_fj7yv")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1955897515]
+environment = SubResource("Environment_menu")
 
-[node name="Control" type="Control" parent="." unique_id=1981434438]
-layout_mode = 3
+[node name="KeyLight" type="DirectionalLight3D" parent="." unique_id=977101728]
+transform = Transform3D(0.66913056, 0.5856061, -0.4575257, 0, 0.6156615, 0.7880107, 0.74314487, -0.52728206, 0.41195792, 0, 0, 0)
+light_energy = 0.78
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.8
+shadow_opacity = 0.82
+shadow_blur = 1.5
+directional_shadow_mode = 0
+directional_shadow_fade_start = 1.0
+directional_shadow_max_distance = 22.0
+
+[node name="BoxingRing" parent="." unique_id=2117864723 instance=ExtResource("1_ring")]
+
+[node name="Walnut" parent="." unique_id=125616034 instance=ExtResource("2_walnut")]
+script = ExtResource("4_movement")
+
+[node name="Hat_2" parent="Walnut/Acorn Rig/Skeleton3D" parent_id_path=PackedInt32Array(125616034, 1150106456) index="0" unique_id=1885665367]
+visible = false
+
+[node name="Hat" parent="Walnut/Acorn Rig/Skeleton3D/Hat_2" index="0" unique_id=1975536240]
+material_override = SubResource("HatMaterial")
+
+[node name="Hat Nub" parent="Walnut/Acorn Rig/Skeleton3D/Hat_2" index="1" unique_id=2128278112]
+material_override = SubResource("HatMaterial")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1381806225]
+transform = Transform3D(0.9396926, -0.2243854, 0.25812587, 0, 0.7547096, 0.656059, -0.34202012, -0.6164938, 0.709195, 3.4, 8.826, 9.341)
+projection = 1
+current = true
+size = 7.85
+far = 45.0
+script = ExtResource("6_bop")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1465465887]
+stream = ExtResource("7_music")
+volume_db = -12.0
+autoplay = true
+
+[node name="PostProcess" type="CanvasLayer" parent="." unique_id=67847751]
+process_mode = 3
+script = ExtResource("5_controls")
+
+[node name="ScreenEffect" type="ColorRect" parent="PostProcess" unique_id=122020992]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("3_effect")
 
-[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1833425465]
-material = SubResource("ShaderMaterial_f3sb7")
-layout_mode = 1
+[node name="ScreenTexture" type="TextureRect" parent="PostProcess" unique_id=1015331221]
+visible = false
+texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_texture")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="DebugMenu" type="PanelContainer" parent="PostProcess" unique_id=441142870]
+visible = false
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 210.0
+
+[node name="Options" type="VBoxContainer" parent="PostProcess/DebugMenu" unique_id=203790525]
+layout_mode = 2
+
+[node name="FilterLabel" type="Label" parent="PostProcess/DebugMenu/Options" unique_id=116866994]
+layout_mode = 2
+text = "Camera filter"
+
+[node name="Filter" type="OptionButton" parent="PostProcess/DebugMenu/Options" unique_id=471246073]
+layout_mode = 2
+focus_mode = 0
+
+[node name="Texture" type="CheckButton" parent="PostProcess/DebugMenu/Options" unique_id=1364479434]
+layout_mode = 2
+focus_mode = 0
+text = "Screen texture"
+
+[node name="Bop" type="CheckButton" parent="PostProcess/DebugMenu/Options" unique_id=1200127187]
+layout_mode = 2
+focus_mode = 0
+button_pressed = true
+text = "Beat bop"
+
+[node name="Paused" type="Label" parent="PostProcess" unique_id=1761785693]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FaceEditor" type="PanelContainer" parent="PostProcess" unique_id=709766640 node_paths=PackedStringArray("drawing_canvas")]
+visible = false
+offset_left = 16.0
+offset_top = 194.0
+script = ExtResource("9_face")
+brush = SubResource("BlackBrush")
+replace_pixels = SubResource("ReplacePixels")
+drawing_canvas = NodePath("Tools/Canvas")
+
+[node name="Tools" type="HBoxContainer" parent="PostProcess/FaceEditor" unique_id=85598413]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Canvas" type="TextureRect" parent="PostProcess/FaceEditor/Tools" unique_id=8222466]
+custom_minimum_size = Vector2(192, 192)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Paper" type="ColorRect" parent="PostProcess/FaceEditor/Tools/Canvas" unique_id=618630651]
+show_behind_parent = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Buttons" type="VBoxContainer" parent="PostProcess/FaceEditor/Tools" unique_id=1572089548]
+layout_mode = 2
+
+[node name="Reset" type="Button" parent="PostProcess/FaceEditor/Tools/Buttons" unique_id=512874519]
+layout_mode = 2
+focus_mode = 0
+text = "Reset Man Face"
+
+[node name="Clear" type="Button" parent="PostProcess/FaceEditor/Tools/Buttons" unique_id=1933304758]
+layout_mode = 2
+focus_mode = 0
+text = "Clear"
+
+[node name="SaveStatus" type="Label" parent="PostProcess/FaceEditor/Tools/Buttons" unique_id=707483162]
+layout_mode = 2
+text = "K to save"
+
+[connection signal="item_selected" from="PostProcess/DebugMenu/Options/Filter" to="PostProcess" method="select_filter"]
+[connection signal="toggled" from="PostProcess/DebugMenu/Options/Texture" to="PostProcess/ScreenTexture" method="set_visible"]
+[connection signal="toggled" from="PostProcess/DebugMenu/Options/Bop" to="PostProcess" method="toggle_bop"]
+[connection signal="gui_input" from="PostProcess/FaceEditor/Tools/Canvas" to="PostProcess/FaceEditor" method="draw_on_canvas"]
+[connection signal="pressed" from="PostProcess/FaceEditor/Tools/Buttons/Reset" to="PostProcess/FaceEditor" method="reset_face"]
+[connection signal="pressed" from="PostProcess/FaceEditor/Tools/Buttons/Clear" to="PostProcess/FaceEditor" method="clear_face"]
+
+[editable path="Walnut"]
