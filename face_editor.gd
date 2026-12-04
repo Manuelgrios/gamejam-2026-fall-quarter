@@ -11,7 +11,7 @@ var drawable_texture: DrawableTexture2D
 var last_point := Vector2i.ZERO
 
 @export var drawing_canvas: TextureRect
-@onready var face: MeshInstance3D = $"../../Walnut/FaceDecal"
+@onready var face: MeshInstance3D = $"../../Roller/Walnut/FaceDecal"
 
 func _ready() -> void:
 	drawable_texture = DrawableTexture2D.new()
