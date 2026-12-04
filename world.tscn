@@ -17,6 +17,16 @@ ambient_light_source = 2
 ambient_light_color = Color(0.8, 0.87, 1, 1)
 ambient_light_energy = 0.42
 
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(6.6, 0.4, 6.6)
+
+[sub_resource type="BoxShape3D" id="RailShape"]
+size = Vector3(6.6, 3.2, 0.2)
+
+[sub_resource type="CapsuleShape3D" id="NutShape"]
+radius = 0.69
+height = 1.77
+
 [sub_resource type="StandardMaterial3D" id="HatMaterial"]
 albedo_color = Color(0.618, 0.3558, 0.2401, 1)
 roughness = 0.83
@@ -56,16 +66,48 @@ directional_shadow_max_distance = 22.0
 
 [node name="BoxingRing" parent="." unique_id=2117864723 instance=ExtResource("1_ring")]
 
-[node name="Walnut" parent="." unique_id=125616034 instance=ExtResource("2_walnut")]
+[node name="RingCollision" type="StaticBody3D" parent="." unique_id=2138884202]
+
+[node name="Canvas" type="CollisionShape3D" parent="RingCollision" unique_id=1053702550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("FloorShape")
+
+[node name="Rail1" type="CollisionShape3D" parent="RingCollision" unique_id=1329088926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 2.87)
+shape = SubResource("RailShape")
+
+[node name="Rail2" type="CollisionShape3D" parent="RingCollision" unique_id=2085281045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -2.87)
+shape = SubResource("RailShape")
+
+[node name="Rail3" type="CollisionShape3D" parent="RingCollision" unique_id=1743932411]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.87, 1.45, 0)
+shape = SubResource("RailShape")
+
+[node name="Rail4" type="CollisionShape3D" parent="RingCollision" unique_id=1221406655]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.87, 1.45, 0)
+shape = SubResource("RailShape")
+
+[node name="Roller" type="RigidBody3D" parent="." unique_id=1075514038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.885, 0)
+can_sleep = false
+continuous_cd = true
+angular_damp = 0.45
 script = ExtResource("4_movement")
 
-[node name="Hat_2" parent="Walnut/Acorn Rig/Skeleton3D" parent_id_path=PackedInt32Array(125616034, 1150106456) index="0" unique_id=1885665367]
+[node name="ShellShape" type="CollisionShape3D" parent="Roller" unique_id=1319966546]
+shape = SubResource("NutShape")
+
+[node name="Walnut" parent="Roller" unique_id=125616034 instance=ExtResource("2_walnut")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.885, 0)
+
+[node name="Hat_2" parent="Roller/Walnut/Acorn Rig/Skeleton3D" parent_id_path=PackedInt32Array(125616034, 1150106456) index="0" unique_id=1885665367]
 visible = false
 
-[node name="Hat" parent="Walnut/Acorn Rig/Skeleton3D/Hat_2" index="0" unique_id=1975536240]
+[node name="Hat" parent="Roller/Walnut/Acorn Rig/Skeleton3D/Hat_2" index="0" unique_id=1975536240]
 material_override = SubResource("HatMaterial")
 
-[node name="Hat Nub" parent="Walnut/Acorn Rig/Skeleton3D/Hat_2" index="1" unique_id=2128278112]
+[node name="Hat Nub" parent="Roller/Walnut/Acorn Rig/Skeleton3D/Hat_2" index="1" unique_id=2128278112]
 material_override = SubResource("HatMaterial")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1381806225]
@@ -198,4 +240,4 @@ text = "K to save"
 [connection signal="pressed" from="PostProcess/FaceEditor/Tools/Buttons/Reset" to="PostProcess/FaceEditor" method="reset_face"]
 [connection signal="pressed" from="PostProcess/FaceEditor/Tools/Buttons/Clear" to="PostProcess/FaceEditor" method="clear_face"]
 
-[editable path="Walnut"]
+[editable path="Roller/Walnut"]

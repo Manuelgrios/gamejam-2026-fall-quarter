@@ -13,9 +13,7 @@ config_version=5
 config/name="GameJam 2027 Fall Quarter"
 config/description="Manuel, Peter
 
-WASD movement. The input and 3D direction lines come directly from the Voxel player. Ring bounds adapt the position clamp from Dodge the Creeps.
-Voxel player — https://github.com/godotengine/godot-demo-projects/blob/281a99f02178db944bcddef39aa694e3bfbe354a/3d/voxel/player/player.gd#L90-L91
-Dodge the Creeps — https://github.com/godotengine/godot-demo-projects/blob/281a99f02178db944bcddef39aa694e3bfbe354a/2d/dodge_the_creeps/player.gd
+WASD rolling. Jolt rigid body with custom balance. Marble controller: https://github.com/thearst3rd/godot4-marble-game/blob/2afdbf6102e56e429d5b50937876d285e825c489/src/objects/marble.gd
 
 Face painting (K). The canvas reference and brush placement are copied from Drawable Textures. The game adds black ink, local PNG saves and a reset to Man Face.
 Canvas reference — https://github.com/godotengine/godot-demo-projects/blob/281a99f02178db944bcddef39aa694e3bfbe354a/2d/drawable_textures/main.gd#L8
