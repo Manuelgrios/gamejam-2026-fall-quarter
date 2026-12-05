@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Shell"]
+albedo_color = Color(0.47, 0.23, 0.10, 1)
+
+[sub_resource type="BoxMesh" id="Cube"]
+material = SubResource("Shell")
+size = Vector3(0.12, 0.11, 0.14)
+
+[node name="ShellBurst" type="CPUParticles3D"]
+emitting = false
+amount = 100
+lifetime = 1.3
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("Cube")
+emission_shape = 2
+emission_sphere_radius = 0.45
+direction = Vector3(0, 1, 0)
+spread = 77.0
+gravity = Vector3(0, -10, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 6.0
+angular_velocity_max = 720.0
+angle_max = 360.0
+scale_amount_min = 0.55
+scale_amount_max = 1.4

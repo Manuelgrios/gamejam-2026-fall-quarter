@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world.tscn" id="1"]
+[ext_resource type="Shader" path="res://menu_shatter.gdshader" id="2"]
+[ext_resource type="Script" path="res://menu_transition.gd" id="3"]
+
+[sub_resource type="ShaderMaterial" id="Shatter"]
+shader = ExtResource("2")
+shader_parameter/fall_progress = 0.0
+shader_parameter/pieces_x = 7
+shader_parameter/pieces_y = 4
+shader_parameter/edge_brightness = 0.0
+shader_parameter/gravity = 2.1
+shader_parameter/alpha_fade_start = 0.8
+
+[node name="MainMenu" instance=ExtResource("1")]
+
+[node name="Roller" parent="." index="4"]
+freeze = false
+
+[node name="PostProcess" parent="." index="7"]
+process_mode = 4
+
+[node name="Menu" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="Play" type="Button" parent="Menu"]
+anchor_left = 0.5
+anchor_top = 0.8
+anchor_right = 0.5
+anchor_bottom = 0.8
+offset_left = -76.0
+offset_top = -26.0
+offset_right = 76.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 26
+text = "Play"
+
+[node name="Settings" type="Button" parent="Menu"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -60.0
+offset_right = -16.0
+offset_bottom = -16.0
+toggle_mode = true
+text = "Settings"
+
+[node name="Options" type="PanelContainer" parent="Menu"]
+visible = false
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -244.0
+offset_top = -242.0
+offset_right = -16.0
+offset_bottom = -68.0
+
+[node name="Rows" type="VBoxContainer" parent="Menu/Options"]
+
+[node name="BopLabel" type="Label" parent="Menu/Options/Rows"]
+text = "Beat bop intensity"
+
+[node name="Bop" type="HSlider" parent="Menu/Options/Rows"]
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicLabel" type="Label" parent="Menu/Options/Rows"]
+text = "Soundtrack"
+
+[node name="Music" type="HSlider" parent="Menu/Options/Rows"]
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SFXLabel" type="Label" parent="Menu/Options/Rows"]
+text = "SFX"
+
+[node name="SFX" type="HSlider" parent="Menu/Options/Rows"]
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Transition" type="CanvasLayer" parent="."]
+layer = 10
+process_mode = 3
+script = ExtResource("3")
+
+[node name="Snapshot" type="BackBufferCopy" parent="Transition"]
+visible = false
+copy_mode = 2
+
+[node name="Black" type="ColorRect" parent="Transition"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Cover" type="ColorRect" parent="Transition"]
+visible = false
+material = SubResource("Shatter")
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="Menu/Play" to="Transition" method="play"]
+
+[connection signal="toggled" from="Menu/Settings" to="Menu/Options" method="set_visible"]
