@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 	if bop_enabled:
 		if bop:
 			bop.kill()
-		size = rest_size * 0.96
+		size = rest_size * (1.0 - 0.04 * GameSettings.bop)
 		bop = create_tween()
 		bop.set_trans(Tween.TRANS_QUAD)
 		bop.set_ease(Tween.EASE_OUT)

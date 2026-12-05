@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://c8xcjn1fwbe4l" path="res://camera_bop.gd" id="6_bop"]
 [ext_resource type="AudioStream" uid="uid://g1050b8v7226" path="res://assets/menu/soundtrack.mp3" id="7_music"]
 [ext_resource type="Texture2D" uid="uid://bcb8f1vu6wfae" path="res://assets/menu/scanlines.png" id="8_texture"]
-[ext_resource type="Script" uid="uid://0ng4y40at0oe" path="res://face_editor.gd" id="9_face"]
+[ext_resource type="PackedScene" path="res://face_editor.tscn" id="9_face"]
 
 [sub_resource type="Environment" id="Environment_menu"]
 background_mode = 1
@@ -31,21 +31,6 @@ height = 1.77
 albedo_color = Color(0.618, 0.3558, 0.2401, 1)
 roughness = 0.83
 disable_receive_shadows = true
-
-[sub_resource type="Gradient" id="BrushFalloff"]
-offsets = PackedFloat32Array(0.62, 0.92)
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="BlackBrush"]
-gradient = SubResource("BrushFalloff")
-width = 8
-height = 8
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 1)
-
-[sub_resource type="BlitMaterial" id="ReplacePixels"]
-blend_mode = 4
 
 [node name="MainMenu" type="Node3D" unique_id=249021832]
 
@@ -101,13 +86,10 @@ shape = SubResource("NutShape")
 [node name="Walnut" parent="Roller" unique_id=125616034 instance=ExtResource("2_walnut")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.885, 0)
 
-[node name="Hat_2" parent="Roller/Walnut/Acorn Rig/Skeleton3D" parent_id_path=PackedInt32Array(125616034, 1150106456) index="0" unique_id=1885665367]
-visible = false
-
-[node name="Hat" parent="Roller/Walnut/Acorn Rig/Skeleton3D/Hat_2" index="0" unique_id=1975536240]
+[node name="Hat" parent="Roller/Walnut/Acorn Rig/Skeleton3D/Hat_2" parent_id_path=PackedInt32Array(125616034, 1885665367) index="0" unique_id=1975536240]
 material_override = SubResource("HatMaterial")
 
-[node name="Hat Nub" parent="Roller/Walnut/Acorn Rig/Skeleton3D/Hat_2" index="1" unique_id=2128278112]
+[node name="Hat Nub" parent="Roller/Walnut/Acorn Rig/Skeleton3D/Hat_2" parent_id_path=PackedInt32Array(125616034, 1885665367) index="1" unique_id=2128278112]
 material_override = SubResource("HatMaterial")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1381806225]
@@ -120,6 +102,7 @@ script = ExtResource("6_bop")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1465465887]
 stream = ExtResource("7_music")
+bus = &"Music"
 volume_db = -12.0
 autoplay = true
 
@@ -191,53 +174,19 @@ text = "Paused"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FaceEditor" type="PanelContainer" parent="PostProcess" unique_id=709766640 node_paths=PackedStringArray("drawing_canvas")]
-visible = false
-offset_left = 16.0
-offset_top = 194.0
-script = ExtResource("9_face")
-brush = SubResource("BlackBrush")
-replace_pixels = SubResource("ReplacePixels")
-drawing_canvas = NodePath("Tools/Canvas")
+[node name="FaceEditor" parent="PostProcess" instance=ExtResource("9_face")]
 
-[node name="Tools" type="HBoxContainer" parent="PostProcess/FaceEditor" unique_id=85598413]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Canvas" type="TextureRect" parent="PostProcess/FaceEditor/Tools" unique_id=8222466]
-custom_minimum_size = Vector2(192, 192)
-layout_mode = 2
-expand_mode = 1
-
-[node name="Paper" type="ColorRect" parent="PostProcess/FaceEditor/Tools/Canvas" unique_id=618630651]
-show_behind_parent = true
-layout_mode = 0
+[node name="RightFaceEditor" parent="PostProcess" instance=ExtResource("9_face")]
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-
-[node name="Buttons" type="VBoxContainer" parent="PostProcess/FaceEditor/Tools" unique_id=1572089548]
-layout_mode = 2
-
-[node name="Reset" type="Button" parent="PostProcess/FaceEditor/Tools/Buttons" unique_id=512874519]
-layout_mode = 2
-focus_mode = 0
-text = "Reset Man Face"
-
-[node name="Clear" type="Button" parent="PostProcess/FaceEditor/Tools/Buttons" unique_id=1933304758]
-layout_mode = 2
-focus_mode = 0
-text = "Clear"
-
-[node name="SaveStatus" type="Label" parent="PostProcess/FaceEditor/Tools/Buttons" unique_id=707483162]
-layout_mode = 2
-text = "K to save"
+offset_left = -16.0
+offset_right = -16.0
+grow_horizontal = 0
+save_path = "user://walnut_face_p2.png"
+player_label = "Player 2"
 
 [connection signal="item_selected" from="PostProcess/DebugMenu/Options/Filter" to="PostProcess" method="select_filter"]
 [connection signal="toggled" from="PostProcess/DebugMenu/Options/Texture" to="PostProcess/ScreenTexture" method="set_visible"]
 [connection signal="toggled" from="PostProcess/DebugMenu/Options/Bop" to="PostProcess" method="toggle_bop"]
-[connection signal="gui_input" from="PostProcess/FaceEditor/Tools/Canvas" to="PostProcess/FaceEditor" method="draw_on_canvas"]
-[connection signal="pressed" from="PostProcess/FaceEditor/Tools/Buttons/Reset" to="PostProcess/FaceEditor" method="reset_face"]
-[connection signal="pressed" from="PostProcess/FaceEditor/Tools/Buttons/Clear" to="PostProcess/FaceEditor" method="clear_face"]
 
 [editable path="Roller/Walnut"]
