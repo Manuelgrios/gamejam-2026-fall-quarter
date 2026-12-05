@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[node name="FighterBar" type="Label3D"]
+billboard = 1
+no_depth_test = true
+pixel_size = 0.012
+font_size = 27

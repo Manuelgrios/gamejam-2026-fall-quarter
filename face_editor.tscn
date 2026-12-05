@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://0ng4y40at0oe" path="res://face_editor.gd" id="9_face"]
+
+[sub_resource type="StandardMaterial3D" id="FaceMaterial"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+
+[sub_resource type="Gradient" id="BrushFalloff"]
+offsets = PackedFloat32Array(0.62, 0.92)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="BlackBrush"]
+gradient = SubResource("BrushFalloff")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="BlitMaterial" id="ReplacePixels"]
+blend_mode = 4
+
+[node name="FaceEditor" type="PanelContainer" unique_id=709766640 node_paths=PackedStringArray("drawing_canvas")]
+visible = false
+offset_left = 16.0
+offset_top = 194.0
+script = ExtResource("9_face")
+face_material = SubResource("FaceMaterial")
+brush = SubResource("BlackBrush")
+replace_pixels = SubResource("ReplacePixels")
+drawing_canvas = NodePath("Tools/Canvas")
+
+[node name="Tools" type="HBoxContainer" parent="." unique_id=85598413]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Canvas" type="TextureRect" parent="Tools" unique_id=8222466]
+custom_minimum_size = Vector2(192, 192)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Paper" type="ColorRect" parent="Tools/Canvas" unique_id=618630651]
+show_behind_parent = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Tools" unique_id=1572089548]
+layout_mode = 2
+
+[node name="Reset" type="Button" parent="Tools/Buttons" unique_id=512874519]
+layout_mode = 2
+focus_mode = 0
+text = "Reset Man Face"
+
+[node name="Clear" type="Button" parent="Tools/Buttons" unique_id=1933304758]
+layout_mode = 2
+focus_mode = 0
+text = "Clear"
+
+[node name="SaveStatus" type="Label" parent="Tools/Buttons" unique_id=707483162]
+layout_mode = 2
+text = "M to save"
+
+[connection signal="gui_input" from="Tools/Canvas" to="." method="draw_on_canvas"]
+[connection signal="pressed" from="Tools/Buttons/Reset" to="." method="reset_face"]
+[connection signal="pressed" from="Tools/Buttons/Clear" to="." method="clear_face"]
