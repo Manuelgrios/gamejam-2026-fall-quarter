@@ -1,18 +1,19 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bqu8u00htkv8w"]
 
-[ext_resource type="Shader" path="res://shell_cracks.gdshader" id="1"]
-[ext_resource type="Texture2D" path="res://assets/menu/shell_cracks.png" id="3"]
+[ext_resource type="Shader" uid="uid://dcmahqrqeyyv6" path="res://shell_cracks.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://b45ha4l1oh506" path="res://assets/menu/shell_cracks.png" id="3"]
 
 [sub_resource type="StandardMaterial3D" id="Outline"]
 transparency = 1
 cull_mode = 1
 shading_mode = 0
-disable_receive_shadows = true
 albedo_color = Color(1, 0.025, 0.045, 0)
+disable_receive_shadows = true
 grow = true
-grow_amount = 0.0
 
 [resource]
+render_priority = 0
 next_pass = SubResource("Outline")
 shader = ExtResource("1")
 shader_parameter/cracks = ExtResource("3")
+shader_parameter/damage = 0.0
