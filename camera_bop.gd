@@ -1,5 +1,7 @@
 extends Camera3D
 
+signal beat_bop
+
 const bpm := 77.0 # Soundtrack BPM: 77
 const bpm_offset := 0.15
 
@@ -26,6 +28,7 @@ func _process(_delta: float) -> void:
 		return
 	last_beat = beat
 	if bop_enabled:
+		beat_bop.emit()
 		if bop:
 			bop.kill()
 		size = rest_size * (1.0 - 0.04 * GameSettings.bop)

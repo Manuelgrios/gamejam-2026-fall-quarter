@@ -1,0 +1,222 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/homer_rig/homer.fbx" id="1"]
+[ext_resource type="Script" path="res://homer_ragdoll.gd" id="2"]
+
+[ext_resource type="Shader" path="res://homer_grade.gdshader" id="grade"]
+[ext_resource type="Texture2D" path="res://assets/homer_rig/char_swatches_lit.bmp.png" id="skin"]
+[ext_resource type="Texture2D" path="res://assets/homer_rig/eyeball.bmp.0.png" id="eye"]
+
+[sub_resource type="ShaderMaterial" id="Skin"]
+shader = ExtResource("grade")
+shader_parameter/palette = ExtResource("skin")
+
+[sub_resource type="ShaderMaterial" id="Eye"]
+shader = ExtResource("grade")
+shader_parameter/palette = ExtResource("eye")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ogmhh"]
+radius = 0.23
+height = 0.58
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lqotv"]
+radius = 0.22
+height = 0.58
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_58fr7"]
+radius = 0.085
+height = 0.33674216
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g0sy5"]
+radius = 0.07
+height = 0.34554783
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m1vc1"]
+radius = 0.095
+height = 0.3487621
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2cxy0"]
+radius = 0.075
+height = 0.32241
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_djobw"]
+radius = 0.082
+height = 0.25953946
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1s6hr"]
+radius = 0.085
+height = 0.3367421
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v4x6v"]
+radius = 0.07
+height = 0.34554842
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tcrml"]
+radius = 0.095
+height = 0.34876215
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ogri5"]
+radius = 0.075
+height = 0.32241023
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xb2s6"]
+radius = 0.082
+height = 0.2595395
+
+[node name="HomerRagdoll" type="Node3D"]
+script = ExtResource("2")
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="homer_h_merged" parent="Model/homer/Skeleton3D" index="0"]
+extra_cull_margin = 2.0
+surface_material_override/0 = SubResource("Skin")
+surface_material_override/1 = SubResource("Eye")
+
+[node name="Ragdoll" type="PhysicalBoneSimulator3D" parent="Model/homer/Skeleton3D"]
+
+[node name="Character_Root" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.010000001, 0, 0, 0, -1.1920933e-09, -0.010000002, 0, 0.010000002, -1.1920933e-09, 2.9103833e-13, -1.0371212e-09, 0.008700001)
+collision_layer = 0
+collision_mask = 8
+joint_offset = Transform3D(99.99999, 0, 0, 0, -1.1920928e-05, 99.999985, 0, -99.999985, -1.1920928e-05, -0.00025346232, -0.19753344, -8.016427e-08)
+body_offset = Transform3D(0.010000001, 0, 0, 0, -1.1920932e-09, -0.010000002, 0, 0.010000002, -1.1920932e-09, 2.5346235e-06, -1.0371211e-09, 0.0019753347)
+mass = 3.0
+bone_name = "Character_Root"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Character_Root"]
+shape = SubResource("CapsuleShape3D_ogmhh")
+
+[node name="Head" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.010000001, -2.9802283e-10, 1.1920926e-09, 1.1920929e-09, -2.6822096e-09, -0.010000002, 2.9802316e-10, 0.010000002, -2.6822096e-09, 1.4731855e-10, -0.00020000259, 0.015300001)
+collision_layer = 0
+collision_mask = 8
+joint_type = 1
+joint_offset = Transform3D(3.1172014e-05, -99.99999, -5.5748014e-06, -17.259289, 1.3850225e-06, -98.49931, 98.4993, 3.1789135e-05, -17.259285, 5.8932308e-08, -0.20040967, -0.036394946)
+body_offset = Transform3D(3.1073049e-09, -0.001725929, 0.009849935, -0.010000001, 1.1107422e-11, 3.1666407e-09, -6.8508194e-10, -0.009849933, -0.0017259296, 1.2594974e-05, 7.067989e-10, -0.002036837)
+bone_name = "Head"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Head"]
+shape = SubResource("CapsuleShape3D_lqotv")
+
+[node name="Shoulder_L" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.00026893272, 0.00986462, 0.0016177027, -0.0016176983, 0.0016399045, -0.009731075, -0.009864622, 4.943196e-09, 0.0016399003, 0.0031473653, 0.0007696085, 0.010684787)
+collision_layer = 0
+collision_mask = 8
+joint_type = 1
+joint_offset = Transform3D(0.6163326, -98.64619, 16.387447, 99.92936, 1.8474111e-05, -3.7582047, 3.707324, 16.39903, 98.5765, -1.2066448e-07, -0.12587108, 2.0954758e-08)
+body_offset = Transform3D(6.163273e-05, 0.009992935, 0.00037073228, -0.00986462, 2.342853e-09, 0.0016399033, 0.0016387445, -0.00037582067, 0.009857651, 0.0012578215, -9.313226e-10, -4.730496e-05)
+bone_name = "Shoulder_L"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Shoulder_L"]
+shape = SubResource("CapsuleShape3D_58fr7")
+
+[node name="Elbow_L" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.000319083, 0.009832615, -0.001793848, 0.0017938521, -0.0018219574, -0.009667606, -0.009832615, -1.3312988e-05, -0.001821961, 0.005743713, 0.0007250069, 0.010682954)
+collision_layer = 0
+collision_mask = 8
+joint_type = 1
+joint_offset = Transform3D(-0.44964412, -98.32615, -18.214508, 99.98461, -0.13315019, -1.7495009, 1.6959673, -18.219574, 98.3116, 5.454058e-08, -0.13777393, 7.916242e-09)
+body_offset = Transform3D(-4.496536e-05, 0.00999846, 0.0001695964, -0.009832613, -1.3314022e-05, -0.0018219568, -0.0018214508, -0.00017495023, 0.00983116, 0.0013775271, -1.8337741e-06, -2.410356e-05)
+bone_name = "Elbow_L"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Elbow_L"]
+shape = SubResource("CapsuleShape3D_g0sy5")
+
+[node name="Hip_L" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.010000001, 2.2371824e-10, 5.4230053e-08, -5.4210282e-08, -0.00023189648, 0.009997313, 1.4812338e-09, -0.009997313, -0.00023189648, 0.0015247206, -2.942495e-05, 0.004698978)
+collision_layer = 0
+collision_mask = 8
+joint_type = 1
+joint_offset = Transform3D(5.8723917e-06, -99.99999, -0.00051826076, 99.999985, 6.1482056e-06, 0.00012427334, -0.00012427328, -0.0005182576, 99.999985, -7.4510105e-09, -0.12688099, 1.6932073e-07)
+body_offset = Transform3D(6.1488514e-10, 0.010000002, -1.2427336e-08, -0.010000001, 5.871749e-10, -5.182609e-08, -5.1825772e-08, 1.2427336e-08, 0.010000002, 0.0012688101, 0, -1.1641532e-10)
+bone_name = "Hip_L"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Hip_L"]
+shape = SubResource("CapsuleShape3D_m1vc1")
+
+[node name="Knee_L" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.010000001, 1.2967051e-09, 3.4507508e-09, -3.5762784e-09, 0.001142213, 0.009934555, 8.9406943e-10, -0.009934555, 0.001142213, 0.0015247209, 8.2447725e-05, 0.0022015541)
+collision_layer = 0
+collision_mask = 8
+joint_type = 1
+joint_offset = Transform3D(-2.0619273e-06, -99.999985, -1.4883185e-05, 99.999985, -1.7876391e-06, -3.7252896e-05, 3.7252896e-05, -1.4917947e-05, 99.999985, 2.5507028e-09, -0.123705, -1.4069492e-08)
+body_offset = Transform3D(-1.787645e-10, 0.010000001, 3.7252903e-09, -0.010000001, -2.061922e-10, -1.4883188e-09, -1.4917949e-09, -3.7252903e-09, 0.010000001, 0.0012370502, 0, -3.2014214e-10)
+bone_name = "Knee_L"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Knee_L"]
+shape = SubResource("CapsuleShape3D_2cxy0")
+
+[node name="Ankle_L" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.010000001, 1.0525767e-08, -1.8857886e-08, 1.754612e-08, -0.009050698, 0.0042526335, -1.2591481e-08, -0.0042526335, -0.009050698, 0.0015247221, -0.0005796827, 0.00059509545)
+collision_layer = 0
+collision_mask = 8
+joint_type = 1
+joint_offset = Transform3D(-3.6105146e-05, -99.833244, -5.7720265, 99.99996, -3.063267e-05, -8.106564e-05, 7.487489e-05, -5.772026, 99.833244, 4.4385224e-09, -0.08876972, 7.733604e-09)
+body_offset = Transform3D(-3.5260754e-09, 0.0100000035, 7.916242e-09, -0.00998333, -3.1723175e-09, -0.000577203, -0.00057720294, -7.683411e-09, 0.009983331, 0.00088769756, -2.3283064e-10, -7.566996e-10)
+bone_name = "Ankle_L"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Ankle_L"]
+shape = SubResource("CapsuleShape3D_djobw")
+
+[node name="Shoulder_R" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.00026892853, -0.009864621, -0.0016176983, 0.0016176946, 0.0016398996, -0.009731075, 0.009864622, 2.2213251e-09, 0.0016398958, -0.0031473604, 0.0007696078, 0.0106848)
+collision_layer = 0
+collision_mask = 8
+joint_type = 1
+joint_offset = Transform3D(0.6163137, -98.64621, 16.387438, -99.92935, -1.9724672e-05, 3.7582114, -3.7073314, -16.399015, -98.57652, 4.598405e-09, -0.12587106, 3.259629e-09)
+body_offset = Transform3D(6.163289e-05, -0.009992936, -0.00037073286, -0.009864619, -4.0172654e-10, -0.0016399018, 0.0016387425, 0.00037582102, -0.009857649, -0.0012578215, 0, 4.7305017e-05)
+bone_name = "Shoulder_R"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Shoulder_R"]
+shape = SubResource("CapsuleShape3D_1s6hr")
+
+[node name="Elbow_R" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.00031897874, -0.009832613, 0.0017938724, -0.0017938771, -0.001821962, -0.0096676005, 0.009832614, -1.3422772e-05, -0.0018219667, -0.0057437113, 0.00072500453, 0.010682952)
+collision_layer = 0
+collision_mask = 8
+joint_type = 1
+joint_offset = Transform3D(-0.45070884, -98.32614, -18.214506, -99.98458, 0.13420764, 1.7495295, -1.6958109, 18.219599, -98.31159, -1.3623503e-07, -0.13777417, 3.236346e-08)
+body_offset = Transform3D(-4.50699e-05, -0.009998462, -0.00016957999, -0.009832612, 1.342155e-05, 0.0018219586, -0.0018214518, 0.0001749543, -0.00983116, -0.0013775299, 1.847744e-06, 2.4104258e-05)
+bone_name = "Elbow_R"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Elbow_R"]
+shape = SubResource("CapsuleShape3D_v4x6v")
+
+[node name="Hip_R" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.010000001, 4.0852163e-10, -4.760178e-09, 4.768372e-09, -0.00023190008, 0.009997313, 2.9802322e-10, -0.009997313, -0.00023190008, -0.0015297902, -2.9424797e-05, 0.004698981)
+collision_layer = 0
+collision_mask = 8
+joint_type = 1
+joint_offset = Transform3D(0, -99.99999, 0, -99.999985, 0, -8.8330096e-05, 8.8330096e-05, 0, -99.999985, 0, -0.1268811, 1.0625344e-07)
+body_offset = Transform3D(0, -0.010000002, 8.8330125e-09, -0.010000001, 0, 0, 0, -8.8330125e-09, -0.010000002, -0.0012688111, 0, -5.820766e-11)
+bone_name = "Hip_R"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Hip_R"]
+shape = SubResource("CapsuleShape3D_tcrml")
+
+[node name="Knee_R" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.010000001, -2.485756e-10, -4.7712043e-09, 4.768372e-09, 0.0011422107, 0.009934555, 2.9802324e-10, -0.009934555, 0.0011422107, -0.0015297905, 8.244823e-05, 0.0022015558)
+collision_layer = 0
+collision_mask = 8
+joint_type = 1
+joint_offset = Transform3D(1.2780562e-07, -100, 9.2251145e-07, -99.99998, -1.2780482e-07, 8.3819e-05, -8.3819e-05, -9.2251145e-07, -99.99998, 1.5810163e-10, -0.123705104, -5.1301523e-08)
+body_offset = Transform3D(1.2780561e-11, -0.010000002, -8.381903e-09, -0.01, -1.2780487e-11, -9.225117e-11, 9.2251144e-11, 8.381903e-09, -0.010000002, -0.0012370513, 0, 5.2386895e-10)
+bone_name = "Knee_R"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Knee_R"]
+shape = SubResource("CapsuleShape3D_ogri5")
+
+[node name="Ankle_R" type="PhysicalBone3D" parent="Model/homer/Skeleton3D/Ragdoll"]
+transform = Transform3D(0.010000001, 6.171952e-09, -4.3406185e-09, 7.431954e-09, -0.009050694, 0.0042526415, -1.3038508e-09, -0.0042526415, -0.009050694, -0.0015297899, -0.000579682, 0.0005950952)
+collision_layer = 0
+collision_mask = 8
+joint_type = 1
+joint_offset = Transform3D(0.00010064398, -99.83326, -5.772234, -100.00001, -0.0001002909, -1.2795278e-05, 1.1774731e-06, 5.772236, -99.833244, 8.658555e-09, -0.08876977, 1.7371196e-08)
+body_offset = Transform3D(1.0086226e-08, -0.01, 6.9849193e-10, -0.009983328, -1.00408215e-08, 0.0005772236, -0.0005772238, -6.9849193e-10, -0.009983329, -0.0008876977, -8.1490725e-10, 1.1641532e-10)
+bone_name = "Ankle_R"
+
+[node name="Collision" type="CollisionShape3D" parent="Model/homer/Skeleton3D/Ragdoll/Ankle_R"]
+shape = SubResource("CapsuleShape3D_xb2s6")
+
+[editable path="Model"]

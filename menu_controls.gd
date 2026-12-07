@@ -30,6 +30,8 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
+		if get_viewport().gui_get_focus_owner() is LineEdit:
+			return
 		get_tree().paused = not get_tree().paused
 		update_pause_menu()
 	elif get_tree().paused:

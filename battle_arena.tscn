@@ -7,11 +7,18 @@
 
 [ext_resource type="Script" path="res://canvas_return.gd" id="return"]
 
+[ext_resource type="SpriteFrames" path="res://assets/menu/homer.tres" id="homer"]
+[ext_resource type="Script" path="res://homer_bop.gd" id="homer_bop"]
+[ext_resource type="PackedScene" path="res://homer_ragdoll.tscn" id="homer_ragdoll"]
+
 [sub_resource type="BoxShape3D" id="Floor"]
 size = Vector3(19.8, 0.4, 19.8)
 
 [sub_resource type="BoxShape3D" id="Wall"]
 size = Vector3(19.8, 3.2, 0.6)
+
+[sub_resource type="BoxShape3D" id="BackgroundFloorShape"]
+size = Vector3(80, 0.2, 80)
 
 [node name="BattleArena" instance=ExtResource("1")]
 script = ExtResource("2")
@@ -49,6 +56,26 @@ transform = Transform3D(1, 0, 0, 0, 0.5, 0.8660254, 0, -0.8660254, 0.5, 0, 24.25
 size = 20.8
 far = 80.0
 
+[node name="Homer" type="AnimatedSprite3D" parent="."]
+position = Vector3(11.7, 1.8, 0)
+rotation = Vector3(-0.7, 0, 0.1)
+pixel_size = 0.020
+sprite_frames = ExtResource("homer")
+visible = false
+script = ExtResource("homer_bop")
+
+[node name="HomerRagdoll" parent="." instance=ExtResource("homer_ragdoll")]
+position = Vector3(11.7, 0, 3.15)
+
+[node name="BackgroundFloor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.03, 0)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape3D" parent="BackgroundFloor"]
+position = Vector3(0, -0.1, 0)
+shape = SubResource("BackgroundFloorShape")
+
 [node name="HitSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("tap")
 bus = &"SFX"
@@ -57,6 +84,40 @@ bus = &"SFX"
 process_callback = 0
 wait_time = 0.8
 one_shot = true
+
+[node name="RoundClock" type="Timer" parent="."]
+one_shot = true
+
+[node name="RoundReset" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="RoundTime" type="Label" parent="PostProcess" index="6"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 12.0
+offset_right = 80.0
+offset_bottom = 32.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = "1:00"
+horizontal_alignment = 1
+
+[node name="PauseClock" type="CheckButton" parent="PostProcess/DebugMenu/Options" index="4"]
+layout_mode = 2
+focus_mode = 0
+text = "Pause timer"
+
+[node name="SecondsLeft" type="SpinBox" parent="PostProcess/DebugMenu/Options" index="5"]
+visible = false
+layout_mode = 2
+min_value = 1.0
+max_value = 120.0
+value = 60.0
+allow_greater = true
+suffix = "sec left"
 
 [node name="CanvasReturn" type="CanvasLayer" parent="."]
 layer = 20
@@ -82,4 +143,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0, 0, 0, 1)
 
+[node name="HomerMode" type="CheckButton" parent="PostProcess/DebugMenu/Options" index="6"]
+layout_mode = 2
+focus_mode = 0
+text = "Homer mode"
+
+[connection signal="toggled" from="PostProcess/DebugMenu/Options/HomerMode" to="Homer" method="toggle_homer"]
+[connection signal="beat_bop" from="Camera3D" to="Homer" method="bop"]
 [connection signal="timeout" from="HitTimer" to="." method="update_bars"]
+[connection signal="timeout" from="RoundReset" to="." method="reset_round"]
+[connection signal="timeout" from="RoundClock" to="." method="time_ran_out"]
+[connection signal="toggled" from="PostProcess/DebugMenu/Options/PauseClock" to="." method="pause_round_clock"]
+[connection signal="value_changed" from="PostProcess/DebugMenu/Options/SecondsLeft" to="." method="change_seconds_left"]
